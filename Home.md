@@ -6,7 +6,7 @@ The routine uses variables to inputs the size and position of the area to spray 
 ![Snap 2022-10-26 at 19 59 09](https://user-images.githubusercontent.com/87851652/198020539-5942bd4f-ccf3-4ac0-9618-0df75cabf7cc.png)
 The area of interest is first scanned in one direction, then in the other direction at the following step.
 
-Defining the area to spray:
+## Defining the area to spray:
 The part of the code dedicated to 
 ```python
 # definition of the geometrical parameters. All dimentions are expressed in mm

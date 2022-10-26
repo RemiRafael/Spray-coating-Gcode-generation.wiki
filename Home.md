@@ -7,12 +7,14 @@ The routine uses variables to inputs the size and position of the area to spray 
 The area of interest is first scanned in one direction, then in the other direction at the following step.
 
 Defining the area to spray:
-This program was initially written to spray glass slide samples with a particle loaded ink and some of its characteristics may be inappropriate in other contexts...
-
-`# definition of the geometrical parameters. All dimentions are expressed in mm
+The part of the code dedicated to 
+```python
+# definition of the geometrical parameters. All dimentions are expressed in mm
 Number_Slides = 1                  # number of slides to coat at once
 Center_area = (100,125)             # Coordonates of the center of the sample
 Tool_offset=(0,50)
 Orientation_Slide = 0              # direction of the slide's major dimention. 0 for X, 1 for Y
 Dimention_Slide = (75.5,25.5)       # dimention of one slide, major dimention first
-Positioning_uncertainty = 2         # imprecision on the slides positioning`
+Positioning_uncertainty = 2         # imprecision on the slides positioning
+```
+This program was initially written to spray glass slide samples with a particle loaded ink and some of its characteristics may be inappropriate in other contexts...

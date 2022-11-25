@@ -7,6 +7,7 @@ The routine uses variables to inputs the size and position of the area to spray 
 
 The area of interest is first scanned in one direction, then in the other direction at the following step. The spray head is only active when moving over the area (red lines) and inactive during pre-positioning (blue lines).
 
+# Description of the routine
 ## Defining the area to spray:
 The first part of the code is dedicated to the definition of the spraying area. In my experiments i used glass slides as substrates to spray ink so the variables are named accordingly. If you do not use glass slides just keep Number_Slides at 1 and use the parameter Dimention_Slide to define the dimensions of the target area. The use of each parameter is explained below, all dimensions are expressed in millimeter.
 ```python
@@ -24,3 +25,25 @@ Positioning_uncertainty = 2         # imprecision on the slides positioning
 * Orientation_Slide indicates the orientation of the slides or the orientation of the major dimension of your target area
 * Dimention_Slide indicates the dimention of your slides or the dimention of your target area
 * Positioning_uncertainty Increase slightly the dimension of the target area to account for potential positioning errors
+
+## Defining the characteristics of the spray:
+To calculate the trajectory of the head, you need to define the size of the spray and the caracteristics of the layer you want to achieve. As i worked with very diluted inks, the code is designed for multiple layers separated by a pause to let the ink dry:
+```python
+# definition of the spraying parameter geometry
+Spray_diameter = 23                 # diameter of the spray
+Hatch = 12                         # distance between two spraying lines
+Spray_height = 100 + Tool_offset[2]  # distance between the sample and the spray head
+Offest_Purging = 25             # distance from the coating area to begin spaying
+Number_layers = 40                 # Number of layers (ie scans)
+Temperature_stage = 100            # hotplate temperature in degree
+Feedrate = 4800                     # feedrate, displacement speed during spraying
+Time_delay = 20                     # Delay between two layers to let the water evaporate
+```
+* Spray_diameter is the diameter of the spray area at the distance you plan to use
+* Hatch is the distance between to parallel spray lines. To achieve a uniform coating it should be between 50 to 80% of the spray diameter
+* Spray_height is the working distance between the spray head and the printer bed. If you work with thick substrates, this parameter should be the sum of your working distance and the substrate thickness. The second term (Tool_offset) is a clumsy way to account for the spray head's dimensions. Do not touch it if you are not ready to modify the code accordingly
+* Offest_Purging is the dimension of the extra distance the spray head will cover at the beginning of each layer to purge the head. It can be usefull as some inks form a drop on the tip during long resting times.
+* Number_layers is the total number of layer you want to spray.
+* Temperature_stage is the temperature of your printer bed in degrees. It can be use to fasten the ink drying time. Leave at 20 if you dant want to use it.
+* Feedrate is the speed of the spray head expressed in millimeter per minute
+* Time_delay is the time left between each layer for the ink to dry expressed in seconds

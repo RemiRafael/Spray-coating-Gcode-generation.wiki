@@ -8,14 +8,19 @@ The routine uses variables to inputs the size and position of the area to spray 
 The area of interest is first scanned in one direction, then in the other direction at the following step. The spray head is only active when moving over the area (red lines) and inactive during pre-positioning (blue lines).
 
 ## Defining the area to spray:
-The part of the code dedicated to the definition of the spraying area.
+The first part of the code is dedicated to the definition of the spraying area. In my experiments i used glass slides as substrates to spray ink so the variables are named accordingly. If you do not use glass slides just keep Number_Slides at 1 and use the parameter Dimention_Slide to define the dimensions of the target area. The use of each parameter is explained below, all dimensions are expressed in millimeter.
 ```python
 # definition of the geometrical parameters. All dimentions are expressed in mm
 Number_Slides = 1                  # number of slides to coat at once
 Center_area = (100,125)             # Coordonates of the center of the sample
-Tool_offset=(0,50)
+Tool_offset=(0,50,0)
 Orientation_Slide = 0              # direction of the slide's major dimention. 0 for X, 1 for Y
 Dimention_Slide = (75.5,25.5)       # dimention of one slide, major dimention first
 Positioning_uncertainty = 2         # imprecision on the slides positioning
 ```
-This program was initially written to spray glass slide samples with a particle loaded ink and some of its characteristics may be inappropriate in other contexts...
+* Number_Slides indicates how many slides compose your target area
+* Center_area indicate the coordinates of the center of the target area in the referential of the printer
+* Tool_offset indicates the offset between the theoretical position of the printer head in the motherboard and the real position of the spray head given its dimentions
+* Orientation_Slide indicates the orientation of the slides or the orientation of the major dimension of your target area
+* Dimention_Slide indicates the dimention of your slides or the dimention of your target area
+* Positioning_uncertainty Increase slightly the dimension of the target area to account for potential positioning errors

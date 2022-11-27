@@ -47,3 +47,13 @@ Time_delay = 20                     # Delay between two layers to let the water 
 * Temperature_stage is the temperature of your printer bed in degrees. It can be use to fasten the ink drying time. Leave at 20 if you dant want to use it.
 * Feedrate is the speed of the spray head expressed in millimeter per minute
 * Time_delay is the time left between each layer for the ink to dry expressed in seconds
+
+## Saving the Gcode file:
+The next part is also the last one you necessarily need to personalize to define where and under what name to save your file
+```python
+# definition of the file name and file
+File_name = "Spray_scan.gcode"      
+file_Path = "C:/Users/Remi/Desktop/"
+```
+* File_name is the name of the generated file. Keep the .gcode extension to be recognized by the motherboard.
+* file_Path is the place in your computer where the file is saved. I use my desktop, to do the same just change Remi to your own computer session name.

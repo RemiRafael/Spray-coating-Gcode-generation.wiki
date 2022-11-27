@@ -57,3 +57,12 @@ file_Path = "C:/Users/Remi/Desktop/"
 ```
 * File_name is the name of the generated file. Keep the .gcode extension to be recognized by the motherboard.
 * file_Path is the place in your computer where the file is saved. I use my desktop, to do the same just change Remi to your own computer session name.
+
+# General indications on the routine functioning
+Here i will give you a few general indications on the organization of the code. It is not a step by step description but is meant to give you some tips if you identify a bug you want to fix or to adapt it to your own uses:
+1. lines 26 to 49 are used to convert the variables given by the user into the values required to directly calculate the path coordinates
+1. lines 49 to 79 define functions that write Gcode lines directly into the open file. Look into this part of the code if you want to adapt the gcode to different control strategies
+1. lines 79 to 96 define a few buffer variables and write the header of the Gcode file. Lines 94,95 and 96 can be used for debug to visualize the spray area
+1. lines 98 to 103 check if the generated Gcode stays inside the available area but the test is incomplete, do not rely on it...
+1. lines 105 to 140 contains two intricated loops. The first loop operates on the number of layers and the second on the number of lines required to cover the whole spray area. If you plan to change this you should probably re-write it from scratch...
+1. lines 141 to 144 write the footer of the file

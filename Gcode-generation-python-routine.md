@@ -44,7 +44,7 @@ Time_delay = 20                    # Delay between two layers to let the water e
 * Spray_height is the working distance between the spray head and the printer bed. If you work with thick substrates, this parameter should be the sum of your working distance and the substrate thickness.
 * Offest_Purging is the dimension of the extra distance the spray head will cover at the beginning of each layer to purge the head. It can be usefull as some inks form a drop on the tip during long resting times.
 * Number_layers is the total number of layer you want to spray.
-* Temperature_stage is the temperature of your printer bed in degrees. It can be use to fasten the ink drying time. Leave at 20 if you dant want to use it.
+* Temperature_stage is the temperature of your printer bed in degrees. It can be use to fasten the ink drying time. Remove the lines 77 and 78 if you don't want to use a hot bed.
 * Feedrate is the speed of the spray head expressed in millimeter per minute
 * Time_delay is the time left between each layer for the ink to dry expressed in seconds
 
